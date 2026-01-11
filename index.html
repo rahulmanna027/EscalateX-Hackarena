@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MedAlert</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="transition-overlay" class="transition-overlay hidden">
+        <div class="transition-content">
+            <i class="fa-solid fa-heart heart-beat"></i>
+            <h2 id="transition-text">Loading...</h2>
+        </div>
+    </div>
+
+    <div id="login-view" class="login-container">
+        <div class="login-card">
+            <div class="login-header">
+                <div class="login-logo-circle">
+                    <i class="fa-solid fa-notes-medical fa-2x"></i>
+                </div>
+                <h2>MedAlert</h2>
+                <p>Secure Patient Portal</p>
+            </div>
+            
+            <form id="loginForm">
+                <div class="form-group" style="text-align: left;">
+                    <label>Patient ID</label>
+                    <div class="login-input-wrapper">
+                        <i class="fa-solid fa-id-card left-icon"></i>
+                        <input type="text" id="login-id" class="form-control" placeholder="Enter The Patient ID" required>
+                    </div>
+                </div>
+
+                <div class="form-group" style="text-align: left;">
+                    <label>Username</label>
+                    <div class="login-input-wrapper">
+                        <i class="fa-solid fa-user left-icon"></i>
+                        <input type="text" id="login-name" class="form-control" placeholder="Enter The Username" required>
+                    </div>
+                </div>
+
+                <div class="form-group" style="text-align: left;">
+                    <label>Password</label>
+                    <div class="login-input-wrapper">
+                        <i class="fa-solid fa-lock left-icon"></i>
+                        <input type="password" id="login-pass" class="form-control" placeholder="Enter The Password" required>
+                        <i class="fa-solid fa-eye right-icon" id="togglePassword" title="Show Password"></i>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 20px; padding: 1rem;">
+                    Access Dashboard <i class="fa-solid fa-arrow-right"></i>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <div id="app-view" class="app-container hidden">
+        
+        <aside class="sidebar">
+            <div class="logo">
+                <i class="fa-solid fa-notes-medical"></i>
+                MedAlert
+            </div>
+            
+            <ul class="nav-links">
+                <li class="nav-item active" id="nav-dashboard">
+                    <i class="fa-solid fa-chart-pie"></i> Dashboard
+                </li>
+                <li class="nav-item" id="nav-settings">
+                    <i class="fa-solid fa-gear"></i> Settings
+                </li>
+            </ul>
+            
+            <div style="padding: 1rem; font-size: 0.8rem; color: var(--text-sub); text-align: center; opacity: 0.7;">
+                <i class="fa-solid fa-circle-info"></i> Keep this tab open to receive alerts.
+            </div>
+
+            <div class="sidebar-footer">
+                <div class="nav-item" id="time-format-toggle">
+                    <div class="theme-icon-container">
+                        <i class="fa-solid fa-clock"></i>
+                    </div>
+                    <span id="time-format-text">24H Format</span>
+                </div>
+
+                <div class="nav-item" id="theme-toggle">
+                    <div class="theme-icon-container">
+                        <i class="fa-solid fa-moon"></i>
+                    </div>
+                    <span id="theme-text">Dark Mode</span>
+                </div>
+
+                <div class="nav-item text-danger" id="btn-logout">
+                    <i class="fa-solid fa-sign-out-alt"></i> Logout
+                </div>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <header>
+                <div class="header-title">
+                    <button id="mobile-menu-btn" class="btn-icon">
+                        <i class="fa-solid fa-bars fa-xl"></i>
+                    </button>
+                    <h1 id="greeting">Good Morning</h1>
+                    <p id="subtitle">Here is your daily medicine schedule.</p>
+                </div>
+    
+                <div class="user-profile">
+                    <div class="time-container" style="text-align: right; margin-right: 15px; border-right: 2px solid var(--border); padding-right: 15px;">
+                        <div id="date-display" style="font-size: 0.85rem; color: var(--text-sub); font-weight: 600; margin-bottom: 2px;">---</div>
+                        <div id="clock" style="font-size: 1.2rem; font-weight: 700; color: var(--primary); line-height: 1;">00:00:00</div>
+                    </div>
+                    <div class="profile-icon" id="btn-profile-view" title="View Profile">
+                        <i class="fa-solid fa-user"></i>
+                    </div>
+                </div>
+            </header>
+
+            <div id="view-dashboard" class="view-section fade-in">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon icon-blue">
+                            <i class="fa-solid fa-calendar-check"></i>
+                        </div>
+                        <div>
+                            <h3 id="totalMeds">0</h3>
+                            <p class="stat-label">Medicine Left</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon icon-green">
+                            <i class="fa-solid fa-check-double"></i>
+                        </div>
+                        <div>
+                            <h3 id="takenCount">0</h3>
+                            <p class="stat-label">Medicine Taken</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="app-grid">
+                    <div class="card">
+                        <div class="card-header">
+                            <h3><i class="fa-solid fa-list-ul"></i> Medicine Schedule</h3>
+                        </div>
+                        <div id="medicineList" class="med-list"></div>
+                    </div>
+
+                    <div class="card add-med-card">
+                        <div class="card-header">
+                            <h3><i class="fa-solid fa-plus-circle"></i> Add Medicine</h3>
+                        </div>
+                        <form id="medForm">
+                            <div class="form-row">
+                                <div class="form-group full-width">
+                                    <label>Medicine Name</label>
+                                    <div class="input-with-icon">
+                                        <i class="fa-solid fa-capsules"></i>
+                                        <input type="text" id="medName" class="form-control form-control-lg" placeholder="e.g. Paracetamol" required>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="form-row">
+                                <div class="form-group full-width">
+                                    <label>Dosage</label>
+                                    <div class="input-with-icon">
+                                        <i class="fa-solid fa-prescription-bottle"></i>
+                                        <input type="text" id="medDosage" class="form-control form-control-lg" placeholder="e.g. 1 Tablet" required>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="form-divider"></div>
+
+                            <div class="form-row" style="align-items: center; justify-content: space-between; margin-bottom: 20px;">
+                                <label style="margin:0; cursor:pointer; font-size: 1rem; font-weight:600;" for="repeatToggle">Repeat Daily?</label>
+                                <label class="switch">
+                                    <input type="checkbox" id="repeatToggle">
+                                    <span class="slider round"></span>
+                                </label>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label id="dateLabel">Start Date</label>
+                                    <input type="date" id="medDate" class="form-control form-control-lg" required>
+                                </div>
+                                <div class="form-group">
+                                    <label>Time</label>
+                                    <input type="time" id="medTime" class="form-control form-control-lg" required>
+                                </div>
+                            </div>
+
+                            <div class="form-row hidden" id="endDateRow">
+                                <div class="form-group full-width">
+                                    <label>End Date (Inclusive)</label>
+                                    <input type="date" id="medEndDate" class="form-control form-control-lg">
+                                    <small style="color: var(--text-sub); font-size: 0.8rem; margin-top: 5px; display: block;">Medicine will be added for every day until this date.</small>
+                                </div>
+                            </div>
+
+                            <button type="submit" class="btn btn-primary btn-lg" style="margin-top: 15px; width: 100%;">
+                                <i class="fa-solid fa-save"></i> Save Reminder
+                            </button>
+                        </form> 
+                    </div>
+                </div>
+            </div>
+
+            <div id="view-settings" class="view-section fade-in hidden">
+                <div class="card" style="max-width: 600px; margin: 0 auto; height: auto;">
+                    <div class="card-header">
+                        <h3><i class="fa-solid fa-gear"></i> Account Settings</h3>
+                    </div>
+                    
+                    <div style="padding: 1rem 0;">
+                        <h4 style="margin-bottom: 15px; color: var(--text-main);">Data Management</h4>
+                        
+                        <div class="settings-item">
+                            <div>
+                                <h5 style="font-size: 1rem; margin-bottom: 5px;">Clear Active Medicines</h5>
+                                <p style="font-size: 0.85rem; color: var(--text-sub);">Remove all the medicines from your schedule.</p>
+                            </div>
+                            <button id="btn-clear-meds" class="btn btn-danger" style="width: auto; background: rgba(239, 68, 68, 0.1); color: var(--danger); border: 1px solid var(--danger);">
+                                <i class="fa-solid fa-trash-can"></i> Clear List
+                            </button>
+                        </div>
+
+                        <div class="form-divider"></div>
+
+                        <div class="settings-item">
+                            <div>
+                                <h5 style="font-size: 1rem; margin-bottom: 5px; color: var(--danger);">Delete Account</h5>
+                                <p style="font-size: 0.85rem; color: var(--text-sub);">Permanently delete all the data and logout.</p>
+                            </div>
+                            <button id="btn-delete-account" class="btn btn-danger" style="width: auto;">
+                                <i class="fa-solid fa-user-xmark"></i> Delete Account
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <div id="profile-modal" class="modal hidden">
+        <div class="modal-content">
+            <span class="close-modal" id="btn-close-profile">&times;</span>
+            <div style="text-align: center;">
+                <div class="profile-big-icon">
+                    <i class="fa-solid fa-user fa-3x"></i>
+                </div>
+                <h2 id="profile-name-display" style="margin-bottom: 5px;">User</h2>
+                <p class="text-secondary">Patient Account</p>
+                <div style="margin-top: 20px; text-align: left; background: var(--bg-body); padding: 15px; border-radius: 8px;">
+                    <p id="profile-id-display"><strong><i class="fa-solid fa-id-badge"></i> Patient ID:</strong> ---</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="confirm-modal" class="modal hidden">
+        <div class="modal-content" style="max-width: 380px;">
+            <div class="profile-big-icon" style="color: var(--danger); background: rgba(239,68,68,0.1); border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                <i class="fa-solid fa-triangle-exclamation"></i>
+            </div>
+            <h3 id="confirm-title" style="margin-bottom: 10px; color: var(--text-main);">Are you sure?</h3>
+            <p id="confirm-msg" class="text-secondary" style="margin-bottom: 20px; font-size: 0.9rem; text-align: center;">This action cannot be undone.</p>
+            
+            <div class="modal-buttons">
+                <button id="btn-confirm-cancel" class="btn" style="background: var(--border); color: var(--text-main);">Cancel</button>
+                <button id="btn-confirm-yes" class="btn btn-danger">Yes, I'm sure</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="notification-container" id="notifyContainer"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
